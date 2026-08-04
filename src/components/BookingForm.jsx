@@ -8,6 +8,8 @@ function BookingForm({ availableTimes, dispatch, submitForm }) {
     occasion: "",
   });
 
+  const today = new Date().toISOString().split("T")[0]; // "YYYY-MM-DD" for min attr
+
   const handleChange = (event) => {
     const { name, value } = event.target;
     setFormData((prevData) => ({ ...prevData, [name]: value }));
@@ -21,6 +23,15 @@ function BookingForm({ availableTimes, dispatch, submitForm }) {
     submitForm(formData);
     console.log("Form Submitted Data:", formData);
   };
+
+  const isFormValid =
+    formData.resdate !== "" &&
+    formData.restime !== "" &&
+    formData.number !== "" &&
+    Number(formData.number) >= 1 &&
+    Number(formData.number) <= 10 &&
+    formData.occasion !== "";
+
   return (
     <form
       onSubmit={handleSubmit}
@@ -33,6 +44,8 @@ function BookingForm({ availableTimes, dispatch, submitForm }) {
         name="resdate"
         value={formData.resdate}
         onChange={handleChange}
+        min={today}
+        required
       />
 
       <label htmlFor="res-time">Choose time</label>
@@ -41,7 +54,9 @@ function BookingForm({ availableTimes, dispatch, submitForm }) {
         name="restime"
         value={formData.restime}
         onChange={handleChange}
+        required
       >
+        <option value="">-- Select a time --</option>
         {availableTimes.map((time) => (
           <option key={time} value={time}>
             {time}
@@ -59,20 +74,28 @@ function BookingForm({ availableTimes, dispatch, submitForm }) {
         min="1"
         max="10"
         id="guests"
+        required
       />
 
       <label htmlFor="occasion">Occasion</label>
       <select
         id="occasion"
         name="occasion"
-        value={formData.occassion}
+        value={formData.occasion}
         onChange={handleChange}
+        required
       >
+        <option value="">-- Select an occasion --</option>
         <option>Birthday</option>
         <option>Anniversary</option>
       </select>
 
-      <input type="submit" value="Make Your reservation" />
+      <input
+        type="submit"
+        value="Make Your reservation"
+        disabled={!isFormValid}
+        aria-disabled={!isFormValid}
+      />
     </form>
   );
 }
