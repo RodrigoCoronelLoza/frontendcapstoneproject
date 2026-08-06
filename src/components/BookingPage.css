@@ -1,0 +1,10 @@
+.bookingPageContainer {
+  display: flex;
+  justify-content: center;
+  grid-area: main;
+  /* border: 1px solid red; */
+  padding-left: 2em;
+  padding-right: 2em;
+  padding-bottom: 2em;
+  padding-top: 2em;
+}

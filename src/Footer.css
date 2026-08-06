@@ -1,7 +1,8 @@
 .footer {
   display: flex;
+  gap: 8em;
 }
 
 .footer p {
-  color: wheat;
+  color: #edefee;
 }

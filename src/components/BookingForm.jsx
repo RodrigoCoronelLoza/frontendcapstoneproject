@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import "./BookingForm.css";
 
 function BookingForm({ availableTimes, dispatch, submitForm }) {
   const [formData, setFormData] = useState({
@@ -33,70 +34,86 @@ function BookingForm({ availableTimes, dispatch, submitForm }) {
     formData.occasion !== "";
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      style={{ display: "grid", maxWidth: "200px", gap: "20px" }}
-    >
-      <label htmlFor="res-date">Choose date</label>
-      <input
-        type="date"
-        id="res-date"
-        name="resdate"
-        value={formData.resdate}
-        onChange={handleChange}
-        min={today}
-        required
-      />
+    <div className="bookingContainer">
+      <div className="textImage">
+        <h1>Make your reservation</h1>
+        <div className="imageContainer">
+          <img
+            className="imageReservation"
+            src="icons_assets/restaurant.jpg"
+            alt="reservation_Image"
+          />
+        </div>
+      </div>
+      <div className="formContainer">
+        <form
+          className="bookingForm"
+          onSubmit={handleSubmit}
+          style={{ display: "grid", maxWidth: "200px", gap: "20px" }}
+        >
+          <label htmlFor="res-date">Choose date</label>
+          <input
+            type="date"
+            id="res-date"
+            name="resdate"
+            value={formData.resdate}
+            onChange={handleChange}
+            min={today}
+            required
+          />
 
-      <label htmlFor="res-time">Choose time</label>
-      <select
-        id="res-time"
-        name="restime"
-        value={formData.restime}
-        onChange={handleChange}
-        required
-      >
-        <option value="">-- Select a time --</option>
-        {availableTimes.map((time) => (
-          <option key={time} value={time}>
-            {time}
-          </option>
-        ))}
-      </select>
+          <label htmlFor="res-time">Choose time</label>
+          <select
+            id="res-time"
+            name="restime"
+            value={formData.restime}
+            onChange={handleChange}
+            required
+          >
+            <option value="">-- Select a time --</option>
+            {availableTimes.map((time) => (
+              <option key={time} value={time}>
+                {time}
+              </option>
+            ))}
+          </select>
 
-      <label htmlFor="guests">Number of guests</label>
-      <input
-        type="number"
-        name="number"
-        value={formData.number}
-        onChange={handleChange}
-        placeholder="1"
-        min="1"
-        max="10"
-        id="guests"
-        required
-      />
+          <label htmlFor="guests">Number of guests</label>
+          <input
+            type="number"
+            name="number"
+            value={formData.number}
+            onChange={handleChange}
+            placeholder="1"
+            min="1"
+            max="10"
+            id="guests"
+            required
+          />
 
-      <label htmlFor="occasion">Occasion</label>
-      <select
-        id="occasion"
-        name="occasion"
-        value={formData.occasion}
-        onChange={handleChange}
-        required
-      >
-        <option value="">-- Select an occasion --</option>
-        <option>Birthday</option>
-        <option>Anniversary</option>
-      </select>
+          <label htmlFor="occasion">Occasion</label>
+          <select
+            id="occasion"
+            name="occasion"
+            value={formData.occasion}
+            onChange={handleChange}
+            required
+          >
+            <option value="">-- Select an occasion --</option>
+            <option>Birthday</option>
+            <option>Anniversary</option>
+          </select>
 
-      <input
-        type="submit"
-        value="Make Your reservation"
-        disabled={!isFormValid}
-        aria-disabled={!isFormValid}
-      />
-    </form>
+          <input
+            className="buttonSubmit"
+            type="submit"
+            value="Make Your reservation"
+            disabled={!isFormValid}
+            aria-disabled={!isFormValid}
+          />
+        </form>
+      </div>
+    </div>
   );
 }
 

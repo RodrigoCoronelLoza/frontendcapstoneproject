@@ -1,0 +1,45 @@
+.presentation {
+  background-color: #495e57;
+  display: flex;
+  flex-direction: row;
+  padding-left: 5em;
+  padding-right: 5em;
+}
+
+.text {
+  width: 50%;
+}
+
+.text h1 {
+  color: #f4ce14;
+  font-family: "Markazi Text", serif;
+  font-size: 2.5rem;
+  font-weight: 400;
+}
+
+.text h2 {
+  color: #edefee;
+  font-family: "Markazi Text", serif;
+  font-size: 2.5rem;
+  font-weight: 400;
+}
+
+.text p {
+  color: #edefee;
+  font-family: "Karla", sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  padding-right: 10em;
+}
+
+.imageHolder {
+  width: 50%;
+  padding: 1em;
+}
+.imageGreekSalad {
+  /* padding: 1em; */
+  border-radius: 1em;
+  height: 100%;
+  width: 100%;
+  /* border: 1px solid black; */
+}

@@ -1,0 +1,41 @@
+.cardContainer {
+  /* border: solid 1px black; */
+  width: 30%;
+  border-radius: 1em;
+  background-color: #edefee;
+}
+.imageContainer {
+  border-radius: 1em;
+  width: 100%;
+  height: 15em;
+}
+.cardImage {
+  border-radius: 1em;
+  width: 100%;
+  height: 100%;
+}
+
+.textContainer {
+  padding: 2em;
+}
+.nameAndCost {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: "Markazi Text", serif;
+  font-size: 1.5rem;
+  font-weight: 400;
+  height: 1em;
+}
+.description {
+    padding-top: 1em;
+  font-family: "Karla", sans-serif;
+  font-weight: 400;
+}
+.order {
+  font-family: "Karla", sans-serif;
+  font-weight: 400;
+}
+.nameAndCost .Cost {
+  color: #ee9972;
+}

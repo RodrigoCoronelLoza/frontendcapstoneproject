@@ -1,9 +1,12 @@
-import React from 'react'
+import React from "react";
+import UnderDev from "./UnderDev";
 
 function Login() {
   return (
-    <div>Login</div>
-  )
+    <div className="login">
+      <UnderDev info={"Login"} />
+    </div>
+  );
 }
 
-export default Login
+export default Login;

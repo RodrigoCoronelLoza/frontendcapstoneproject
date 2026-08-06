@@ -1,0 +1,69 @@
+.bookingContainer {
+  /* border: 1px solid purple; */
+  width: 80%;
+  display: flex;
+  /* justify-content: center; */
+  background-color: #495e57;
+  border-radius: 1em;
+}
+.textImage {
+  width: 50%;
+  padding: 1em;
+}
+
+.textImage h1 {
+  color: #f4ce14;
+  font-family: "Markazi Text", serif;
+  font-size: 2rem;
+  font-weight: 400;
+}
+
+.imageContainer {
+  width: 100%;
+  border-radius: 1em;
+}
+
+.imageReservation {
+  width: 100%;
+  border-radius: 1em;
+}
+
+.formContainer {
+  /* border: 1px solid red; */
+  width: 50%;
+  display: flex;
+  justify-content: center;
+}
+.bookingForm {
+  background-color: #edefee;
+  /* border: 1px solid green; */
+  border-radius: 1em;
+}
+
+.bookingForm label {
+  color: #495e57;
+  font-family: "Markazi Text", serif;
+  font-size: 2rem;
+  font-weight: 400;
+}
+
+.bookingForm input {
+  color: #495e57;
+  font-family: "Markazi Text", serif;
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.bookingForm select {
+  color: #495e57;
+  font-family: "Markazi Text", serif;
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.buttonSubmit {
+  border-radius: 1em;
+
+  background-color: #f4ce14;
+  color: white;
+}

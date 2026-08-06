@@ -1,5 +1,6 @@
 import React, { useState, useReducer, useEffect } from "react";
 import BookingForm from "./BookingForm";
+import "./BookingPage.css"
 
 /* global fetchAPI */
 
@@ -51,13 +52,13 @@ function BookingPage({submitForm}) {
     InitializeTimes,
   );
   return (
-    <>
+    <div className="bookingPageContainer">
       <BookingForm
         availableTimes={availableTimes}
         dispatch={dispatch}
         submitForm={submitForm}
       />
-    </>
+    </div>
   );
 }
 

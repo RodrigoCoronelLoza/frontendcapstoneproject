@@ -1,9 +1,13 @@
 import React from 'react'
+import UnderDev from "./UnderDev";
+
 
 function Menu() {
   return (
-    <div>Menu</div>
-  )
+    <div className="menu">
+      <UnderDev info={"Menu"} />
+    </div>
+  );
 }
 
 export default Menu
