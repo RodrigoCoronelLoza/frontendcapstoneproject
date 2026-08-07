@@ -7,8 +7,14 @@ import "./BookingPage.css";
 export function updateTimes(state, action) {
   switch (action.type) {
     case "UPDATE_TIMES": {
-      const selectedDate = new Date(action.date);
-      return fetchAPI(selectedDate);
+      try {
+        const selectedDate = new Date(action.date);
+        const times = fetchAPI(selectedDate);
+        return times || [];
+      } catch (error) {
+        console.error("Failed to fetch available times:", error);
+        return [];
+      }
     }
     default:
       return state;

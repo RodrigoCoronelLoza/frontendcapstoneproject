@@ -21,8 +21,11 @@ function BookingForm({ availableTimes, dispatch, submitForm }) {
 
   const handleSubmit = (event) => {
     event.preventDefault();
-    submitForm(formData);
-    console.log("Form Submitted Data:", formData);
+    try {
+      submitForm(formData);
+    } catch (error) {
+      console.error("Reservation submission failed:", error);
+    }
   };
 
   const isFormValid =
@@ -72,11 +75,15 @@ function BookingForm({ availableTimes, dispatch, submitForm }) {
             required
           >
             <option value="">-- Select a time --</option>
-            {availableTimes.map((time) => (
-              <option key={time} value={time}>
-                {time}
-              </option>
-            ))}
+            {(availableTimes || []).length === 0 ? (
+              <option value="">No times available for this date</option>
+            ) : (
+              availableTimes.map((time) => (
+                <option key={time} value={time}>
+                  {time}
+                </option>
+              ))
+            )}
           </select>
 
           <label htmlFor="guests">Number of guests</label>
