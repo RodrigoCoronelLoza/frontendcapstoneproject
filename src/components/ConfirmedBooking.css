@@ -1,0 +1,27 @@
+.conf-message {
+  display: flex;
+  flex-direction: column; /* Stacks the h1 and p vertically */
+  align-items: center; /* Centers them horizontally */
+  text-align: center; /* Ensures text inside wraps nicely and stays centered */
+  grid-area: main;
+  background-color: #495e57;
+  width: 50%; /* Or any specific width like 300px */
+  margin: 3em auto; /* 0 for top/bottom, auto calculates left/right evenly */
+  height: 20em;
+  padding-top: 2em;
+  border-radius: 1em;
+}
+
+.conf-message h1 {
+  color: #f4ce14;
+  font-family: "Markazi Text", serif;
+  font-size: 4rem;
+  font-weight: 400;
+}
+
+.conf-message p {
+  color: #edefee;
+  font-family: "Markazi Text", serif;
+  font-size: 2rem;
+  font-weight: 400;
+}

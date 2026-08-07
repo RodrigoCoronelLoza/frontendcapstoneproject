@@ -27,10 +27,9 @@ function Specials() {
   };
 
   return (
-    <>
-      <div className="specials">
+      <section className="specials" aria-label="This week's specials">
         <div className="headerSpecials">
-          <h1> This weeks specials!</h1>
+          <h2> This week's specials!</h2>
           <Button>Online Menu</Button>
         </div>
         <div className="cards">
@@ -38,8 +37,7 @@ function Specials() {
           <Card info={Dish2} />
           <Card info={Dish3} />
         </div>
-      </div>
-    </>
+      </section>
   );
 }
 

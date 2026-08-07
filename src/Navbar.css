@@ -2,11 +2,12 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background-color: #ffffff;
+  background-color: #edefee;
   padding: 1rem 2rem;
   /* color: white; */
   position: relative;
-  margin-bottom: 1em;
+  /* margin-bottom: 1em; */
+  /* height: 5em; */
 }
 /* Navigation Links (Desktop) */
 .nav-links {
@@ -19,7 +20,7 @@
 
 .nav-links li a {
   /* color: red; */
-  color: black;
+  color: #333333;
   font-family: "Karla", sans-serif;
   font-size: 1em;
   font-weight: 700;

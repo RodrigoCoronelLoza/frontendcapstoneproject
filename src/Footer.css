@@ -1,8 +1,15 @@
 .footer {
   display: flex;
-  gap: 8em;
+  gap: 3em;
 }
 
-.footer p {
+.footer address ul {
   color: #edefee;
+  font-family: "Markazi Text", serif;
+  font-size: 1rem;
+  font-weight: 400;
+  display: flex;
+  gap: 8em;
+  list-style-type: none;
+  font-style: normal;
 }

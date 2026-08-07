@@ -1,55 +1,31 @@
-import React, { useState, useReducer, useEffect } from "react";
+import React, {useReducer} from "react";
 import BookingForm from "./BookingForm";
-import "./BookingPage.css"
+import "./BookingPage.css";
 
 /* global fetchAPI */
 
-function BookingPage({submitForm}) {
-  // const initialTimes = ["17:00", "18:00", "19:00", "20:00", "21:00", "22:00"];
-  function updateTimes(state, action) {
-    switch (action.type) {
-      case "UPDATE_TIMES": {
-        const selectedDate = new Date(action.date);
-        return fetchAPI(selectedDate);
-      }
-      default:
-        return state;
+export function updateTimes(state, action) {
+  switch (action.type) {
+    case "UPDATE_TIMES": {
+      const selectedDate = new Date(action.date);
+      return fetchAPI(selectedDate);
     }
+    default:
+      return state;
   }
+}
 
-  function InitializeTimes() {
-    // const [initialTimes, setInitialTimes] = useState(null);
-    // useEffect(() => {
-    //   console.log(usDate);
-    //   async function fetchData() {
-    //     try {
-    //       const resp = await fetchAPI(usDate);
-    //       setInitialTimes(resp);
-    //       console.log(resp);
-    //     } catch (error) {
-    //       console.error("API Error:", error);
-    //     }
-    //   }
+export function initializeTimes() {
+  const today = new Date();
+  return fetchAPI(today);
+}
 
-    //   if (usDate) {
-    //     fetchData();
-    //   }
-    // }, [usDate]);
-
-    // return initialTimes;
-
-    // console.log(usDate);
-    // useEffect(() => {
-    // resp = fetchAPI(usDate);
-    // }, []);
-    const today = new Date();
-    return fetchAPI(today);
-  }
-
+function BookingPage({ submitForm }) {
+  // const initialTimes = ["17:00", "18:00", "19:00", "20:00", "21:00", "22:00"];
   const [availableTimes, dispatch] = useReducer(
     updateTimes,
     undefined,
-    InitializeTimes,
+    initializeTimes,
   );
   return (
     <div className="bookingPageContainer">

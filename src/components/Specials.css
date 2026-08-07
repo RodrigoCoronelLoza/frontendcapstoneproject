@@ -9,9 +9,10 @@
   align-items: center;
   justify-content: space-between;
   flex-direction: row;
+  color: #333333;
 }
 
-.headerSpecials h1 {
+.headerSpecials h2 {
   font-family: "Markazi Text", serif;
   font-size: 2.5rem;
   font-weight: 400;

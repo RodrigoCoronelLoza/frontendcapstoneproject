@@ -1,41 +1,51 @@
 import React, { useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 import "./Navbar.css";
 
 function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const location = useLocation();
+
+  const links = [
+    { to: "/", label: "Homepage" },
+    { to: "/about", label: "About" },
+    { to: "/menu", label: "Menu" },
+    { to: "/reservations", label: "Reservations" },
+    { to: "/order", label: "Order Online" },
+    { to: "/login", label: "Login" },
+  ];
+
   return (
     <>
-      <nav className="navbar">
+      <nav className="navbar" aria-label="Main navigation">
         <button
           className="hamburger"
           onClick={() => setIsOpen(!isOpen)}
           aria-label="Toggle menu"
           aria-expanded={isOpen}
+          aria-controls="primary-navigation"
         >
-          <span></span>
-          <span></span>
-          <span></span>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
         </button>
 
-        <ul className={isOpen ? "nav-links open" : "nav-links"}>
-          <li>
-            <a href="/">Homepage</a>
-          </li>
-          <li>
-            <a href="/about">About</a>
-          </li>
-          <li>
-            <a href="/menu">Menu</a>
-          </li>
-          <li>
-            <a href="/reservations">Reservations</a>
-          </li>
-          <li>
-            <a href="/order">Order Online</a>
-          </li>
-          <li>
-            <a href="/login">Login</a>
-          </li>
+        <ul
+          id="primary-navigation"
+          className={isOpen ? "nav-links open" : "nav-links"}
+        >
+          {links.map((link) => (
+            <li key={link.to}>
+              <Link
+                to={link.to}
+                aria-current={
+                  location.pathname === link.to ? "page" : undefined
+                }
+              >
+                {link.label}
+              </Link>
+            </li>
+          ))}
         </ul>
       </nav>
     </>

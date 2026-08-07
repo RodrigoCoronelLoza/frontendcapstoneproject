@@ -41,7 +41,7 @@ function BookingForm({ availableTimes, dispatch, submitForm }) {
           <img
             className="imageReservation"
             src="icons_assets/restaurant.jpg"
-            alt="reservation_Image"
+            alt="Little lemon restaurant dining area"
           />
         </div>
       </div>
@@ -49,7 +49,8 @@ function BookingForm({ availableTimes, dispatch, submitForm }) {
         <form
           className="bookingForm"
           onSubmit={handleSubmit}
-          style={{ display: "grid", maxWidth: "200px", gap: "20px" }}
+          style={{ display: "grid", gap: "1em" }}
+          aria-label="Reservation form"
         >
           <label htmlFor="res-date">Choose date</label>
           <input
@@ -100,9 +101,13 @@ function BookingForm({ availableTimes, dispatch, submitForm }) {
             required
           >
             <option value="">-- Select an occasion --</option>
-            <option>Birthday</option>
-            <option>Anniversary</option>
+            <option value="Birthday">Birthday</option>
+            <option value="Anniversary">Anniversary</option>
           </select>
+
+          <div aria-live="polite" className="visually-hidden">
+            {!isFormValid && "Please complete all required fields to continue."}
+          </div>
 
           <input
             className="buttonSubmit"

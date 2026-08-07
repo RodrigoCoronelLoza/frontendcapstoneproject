@@ -28,7 +28,9 @@
   padding-bottom: 2rem;
   /* border: solid 1px black; */
 }
-
+#main-content {
+  grid-area: main;
+}
 .about {
   grid-area: main;
 }
@@ -47,9 +49,22 @@
 
 .footer {
   grid-area: footer;
-  background: #222;
+ background-color: #495e57;
   border: solid 1px black;
   color: #fff;
   padding: 1rem;
   text-align: center;
+}
+
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: #000;
+  color: #fff;
+  padding: 8px 16px;
+  z-index: 100;
+}
+.skip-link:focus {
+  top: 0;
 }

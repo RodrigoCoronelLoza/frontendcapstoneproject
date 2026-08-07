@@ -38,20 +38,25 @@ function AppRoutes() {
 
   return (
     <div className="App">
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
       <Header />
       <Navbar />
-      <Routes>
-        <Route path="/" element={<Main />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/menu" element={<Menu />} />
-        <Route
-          path="/reservations"
-          element={<BookingPage submitForm={submitForm} />}
-        />
-        <Route path="/order" element={<OrderOnline />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/confirmed-booking" element={<ConfirmedBooking />} />
-      </Routes>
+      <main id="main-content" tabIndex="-1">
+        <Routes>
+          <Route path="/" element={<Main />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/menu" element={<Menu />} />
+          <Route
+            path="/reservations"
+            element={<BookingPage submitForm={submitForm} />}
+          />
+          <Route path="/order" element={<OrderOnline />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/confirmed-booking" element={<ConfirmedBooking />} />
+        </Routes>
+      </main>
       <Footer />
     </div>
   );

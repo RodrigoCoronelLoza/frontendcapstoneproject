@@ -1,6 +1,6 @@
 .underdev {
   /* border: 1px solid red; */
-  background-color: #495e57;
+  background-color: #edefee;
   display: flex;
   flex-direction: row;
   padding-left: 2em;
@@ -10,7 +10,7 @@
 
 .textUnderdev {
   /* border: 1px solid green; */
-  color: #f4ce14;
+  color: #495e57;
   font-family: "Markazi Text", serif;
   font-size: 2rem;
   font-weight: 400;

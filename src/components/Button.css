@@ -1,6 +1,6 @@
 .btn {
   background-color: #f4ce14; /* Permanent color */
-  color: black;
+  color: #333333;
   border: none;
   border-radius: 8px; /* Permanent shape */
   padding: 12px 24px;
@@ -12,5 +12,6 @@
 }
 
 .btn:hover {
-  background-color: #1d4ed8;
+  background-color: #333333;
+  color: #f4ce14;
 }
